@@ -1,0 +1,62 @@
+openapi: 3.1.0
+
+info:
+  title: Precios TIC API
+  version: 1.0.0
+  description: >
+    API REST para consulta y comparación de precios de servicios TIC en Argentina.
+
+servers:
+  - url: http://localhost:3000
+    description: Desarrollo
+
+tags:
+  - name: Sistema
+  - name: Móviles
+
+paths:
+
+  /:
+    get:
+      tags:
+        - Sistema
+      summary: Información general de la API
+      responses:
+        "200":
+          description: Información general
+
+  /health:
+    get:
+      tags:
+        - Sistema
+      summary: Health check
+      responses:
+        "200":
+          description: API operativa
+
+  /api/v1/precios/moviles:
+    get:
+      tags:
+        - Móviles
+      summary: Obtener precios móviles actuales
+      responses:
+        "200":
+          description: Lista de planes móviles
+
+  /api/v1/precios/moviles/resumen:
+    get:
+      tags:
+        - Móviles
+      summary: Obtener resumen por prestador
+      responses:
+        "200":
+          description: Resumen de precios
+
+  /api/v1/precios/moviles/comparador:
+    get:
+      tags:
+        - Móviles
+      summary: Obtener datos para comparador
+      responses:
+        "200":
+          description: Comparador de planes
