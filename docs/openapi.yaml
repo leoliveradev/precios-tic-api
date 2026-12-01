@@ -7,6 +7,9 @@ info:
     API REST para consulta y comparación de precios de servicios TIC en Argentina.
 
 servers:
+  - url: https://precios-tic-api.onrender.com
+    description: Production
+    
   - url: http://localhost:3000
     description: Desarrollo
 
