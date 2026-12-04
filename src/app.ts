@@ -4,6 +4,7 @@ import 'dotenv/config'
 import { Scalar } from '@scalar/express-api-reference'
 
 import { movilesRouter } from './routes/moviles.routes.js'
+import { internetRouter } from './routes/internet.routes.js'
 
 import {
   errorHandler,
@@ -54,6 +55,11 @@ app.get('/health', (_req, res) => {
 app.use(
   '/api/v1/precios/moviles',
   movilesRouter
+)
+
+app.use(
+  '/api/v1/precios/internet',
+  internetRouter
 )
 
 app.use(notFound)

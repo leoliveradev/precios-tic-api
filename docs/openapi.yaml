@@ -9,16 +9,16 @@ info:
 servers:
   - url: https://precios-tic-api.onrender.com
     description: Production
-    
+
   - url: http://localhost:3000
     description: Desarrollo
 
 tags:
   - name: Sistema
   - name: Móviles
+  - name: Internet
 
 paths:
-
   /:
     get:
       tags:
@@ -63,3 +63,30 @@ paths:
       responses:
         "200":
           description: Comparador de planes
+
+  /api/v1/precios/internet:
+    get:
+      tags:
+        - Internet
+      summary: Obtener planes de internet del último período
+      responses:
+        "200":
+          description: Lista de planes de internet
+
+  /api/v1/precios/internet/resumen:
+    get:
+      tags:
+        - Internet
+      summary: Obtener resumen de precios por prestador
+      responses:
+        "200":
+          description: Resumen de precios de internet
+
+  /api/v1/precios/internet/comparador:
+    get:
+      tags:
+        - Internet
+      summary: Obtener datos para comparación de planes de internet
+      responses:
+        "200":
+          description: Comparador de planes de internet
